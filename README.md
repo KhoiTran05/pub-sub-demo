@@ -39,3 +39,13 @@ Không. `DangKy` chỉ biết exchange, không biết ai nhận. Chỉ cần vi�
 ![Câu 4, các queue gắn vào exchange](anh/cau4_web.png)
 
 `ThongKe` chỉ nhận thông báo từ lúc queue của nó được gắn. SV1418 đăng ký MH267 trước khi bật `ThongKe` nên không được đếm: có 3 sinh viên học nhưng chỉ đếm ra 2.
+
+## Câu 5. Một thông báo bị gửi 2 lần: học phí có bị cộng 2 lần không? Sửa thế nào?
+
+Có, nếu không xử lý. Môn 2 tín chỉ là 1.000.000 đ nhưng bị cộng thành 2.000.000 đ.
+
+![Câu 5, chưa lọc trùng](anh/cau5a.png)
+
+Cách sửa: mỗi thông báo có một mã riêng, gửi lại vẫn giữ mã cũ. Học phí lưu các mã đã cộng tiền vào file, gặp lại mã đã có thì bỏ qua. Vì lưu ra file nên tắt bật lại vẫn nhận ra. Gửi lại 2 lần mà tổng vẫn là 1.000.000 đ.
+
+![Câu 5, đã lọc trùng](anh/cau5b.png)
