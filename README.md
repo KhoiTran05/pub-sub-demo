@@ -29,3 +29,13 @@ Sau khi sửa thì nhận đủ 5, tổng 9.000.000 đ (18 tín chỉ). Trong l�
 ![Câu 3, 5 thông báo đang chờ trong queue](anh/cau3_web.png)
 
 ![Câu 3, queue durable](anh/cau3b.png)
+
+## Câu 4. Muốn thêm chương trình Thống kê sĩ số từng môn, có phải sửa chương trình Đăng ký không?
+
+Không. `DangKy` chỉ biết exchange, không biết ai nhận. Chỉ cần viết thêm `ThongKe`, tạo queue `thong-ke` và gắn vào exchange. Commit thêm `ThongKe` chỉ có đúng 1 file mới.
+
+![Câu 4](anh/cau4.png)
+
+![Câu 4, các queue gắn vào exchange](anh/cau4_web.png)
+
+`ThongKe` chỉ nhận thông báo từ lúc queue của nó được gắn. SV1418 đăng ký MH267 trước khi bật `ThongKe` nên không được đếm: có 3 sinh viên học nhưng chỉ đếm ra 2.
