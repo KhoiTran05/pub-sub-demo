@@ -11,3 +11,21 @@ Mỗi thông báo chỉ tới 1 trong 3 chương trình. Đăng ký 7 môn thì 
 Vì fanout chép một bản cho mỗi queue, không phải cho mỗi chương trình. Chung 1 queue thì chỉ có 1 bản, RabbitMQ giao bản đó cho một chương trình, nhận ack xong là xóa. Chương trình nào đang rảnh thì được giao tiếp nên chia không đều.
 
 ![Câu 2](anh/cau2.png)
+
+## Câu 3. Tắt Học phí, đăng ký 5 môn rồi bật lại: Học phí có nhận đủ 5 không? Nếu mất thì sửa thế nào?
+
+Nếu dùng queue tạm thì mất cả 5. Tắt Học phí là queue bị xóa theo, lúc gửi không còn queue nào giữ thông báo. Bật lại thì được cấp queue mới, rỗng (tên queue trong ảnh đã khác).
+
+![Câu 3, queue tạm](anh/cau3a.png)
+
+Cách sửa:
+
+- Đặt tên cố định cho queue, để durable, không exclusive, không auto-delete.
+- Gửi message dạng persistent.
+- Ack thủ công sau khi xử lý xong.
+
+Sau khi sửa thì nhận đủ 5, tổng 9.000.000 đ (18 tín chỉ). Trong lúc Học phí tắt, khởi động lại cả RabbitMQ thì 5 thông báo vẫn còn trong queue. Học phí cần chạy ít nhất 1 lần trước đó để tạo queue.
+
+![Câu 3, 5 thông báo đang chờ trong queue](anh/cau3_web.png)
+
+![Câu 3, queue durable](anh/cau3b.png)
